@@ -1,0 +1,100 @@
+#
+# Universidad de La Laguna
+# Escuela Superior de Ingeniería y Tecnología
+# Grado en Ingeniería Informática
+# Programación de Aplicaciones Interactivas
+#
+# @file pages.yml
+# @author Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
+# @since  November 2026
+# @description Construye las prácticas Vite (P12–P14), compone el sitio con
+#   scripts/assemble-site.sh y lo publica en GitHub Pages.
+
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-vite:
+    name: Build ${{ matrix.slug }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: p12-hangman
+            directory: practicas/25-26-pai-p12-hangman-ghpages-AlvaroPerezRamos
+          - slug: p13-balatro
+            directory: practicas/25-26-pai-p13-balatro-AlvaroPerezRamos
+          - slug: p14-trapezoidalrule
+            directory: practicas/25-26-pai-p14-trapezoidalrule-AlvaroPerezRamos
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Generar documentación (TypeDoc)
+        run: npm run docs
+
+      - name: Build de producción (Vite)
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/${{ matrix.slug }}/
+        run: npx vite build
+
+      # Vite solo empaqueta docs/index.html; se copian el resto de páginas.
+      - name: Completar la documentación en el bundle
+        run: cp -r src/exercises/home-work/docs/. dist/src/exercises/home-work/docs/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.slug }}
+          path: ${{ matrix.directory }}/dist
+
+  deploy:
+    name: Componer y publicar
+    needs: build-vite
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: _artifacts
+          pattern: site-*
+
+      - name: Componer _site/
+        run: bash scripts/assemble-site.sh
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

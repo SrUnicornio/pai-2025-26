@@ -1,0 +1,16 @@
+# Dependencias y salidas de build
+node_modules/
+dist/
+
+# Sitio compuesto en local por scripts/assemble-site.sh
+_site/
+_artifacts/
+
+# Documentación TypeDoc que genera el workflow (P12–P14)
+practicas/25-26-pai-p12-hangman-ghpages-AlvaroPerezRamos/src/exercises/home-work/docs/
+practicas/25-26-pai-p13-balatro-AlvaroPerezRamos/src/exercises/home-work/docs/
+practicas/25-26-pai-p14-trapezoidalrule-AlvaroPerezRamos/src/exercises/home-work/docs/
+
+# Sistema
+.DS_Store
+*~

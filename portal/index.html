@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  Universidad de La Laguna
+  Escuela Superior de Ingeniería y Tecnología
+  Grado en Ingeniería Informática
+  Programación de Aplicaciones Interactivas
+
+  @file index.html
+  @author Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
+  @since  November 2026
+  @description Portal de la web del monorepo de prácticas de PAI 2025-26.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAI 2025-26 · Álvaro Pérez Ramos</title>
+  <style>
+    :root { --acento: #1E3A5F; --fondo: #F6F8FB; --borde: #D5DDE7; --texto: #1F2328; --suave: #4A5560; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+    header { max-width: 1080px; margin: 0 auto; padding: 56px 24px 24px; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); color: var(--acento); }
+    header p { margin: 0; color: var(--suave); line-height: 1.6; max-width: 70ch; }
+    header a { color: var(--acento); }
+    ul { list-style: none; margin: 0 auto; padding: 16px 24px 56px; max-width: 1080px;
+         display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .numero { font-size: 13px; font-weight: 700; color: var(--acento); letter-spacing: 0.06em; }
+    h2 { margin: 0; font-size: 18px; }
+    .tec { margin: 0 0 8px; font-size: 14px; color: var(--suave); }
+    .enlaces { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--acento); color: #fff; text-decoration: none; font-size: 14px; min-height: 36px; }
+    .btn.secundario { background: transparent; color: var(--acento); border: 1px solid var(--acento); }
+    .btn:hover { opacity: 0.88; }
+    footer { text-align: center; padding: 0 24px 40px; color: var(--suave); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Programación de Aplicaciones Interactivas</h1>
+    <p>Prácticas del curso 2025-26 de <strong>Álvaro Pérez Ramos</strong>, Grado en Ingeniería Informática, Universidad de La Laguna.
+       De JavaScript básico a aplicaciones TypeScript con arquitectura MVC, empaquetadas con Vite.
+       Código en <a href="https://github.com/SrUnicornio/pai-2025-26">GitHub</a>.</p>
+  </header>
+  <main>
+    <ul>
+      <li class="tarjeta">
+        <span class="numero">P01</span>
+        <h2>Entorno de desarrollo</h2>
+        <p class="tec">HTML, JavaScript, Node.js</p>
+        <div class="enlaces"><a class="btn" href="p01-devenvironment/computePI/">Cálculo de π</a><a class="btn" href="p01-devenvironment/bouncingBalls/">Bouncing balls</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p01-devenvironment-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P02</span>
+        <h2>Introducción a JavaScript</h2>
+        <p class="tec">JavaScript, Jest</p>
+        <div class="enlaces"><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p02-introtojs-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P03</span>
+        <h2>Ejercicios de Exercism</h2>
+        <p class="tec">JavaScript, TypeScript</p>
+        <div class="enlaces"><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p03-exercism-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P04</span>
+        <h2>Introducción a TypeScript</h2>
+        <p class="tec">TypeScript, Jest</p>
+        <div class="enlaces"><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p04-introts-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P05</span>
+        <h2>Programación orientada a objetos</h2>
+        <p class="tec">TypeScript, Jest</p>
+        <div class="enlaces"><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p05-oop-ts-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P06</span>
+        <h2>Diseño orientado a objetos</h2>
+        <p class="tec">TypeScript, TypeDoc</p>
+        <div class="enlaces"><a class="btn" href="p06-oodesign/docs/">Documentación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p06-oodesign-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P07</span>
+        <h2>Gráficos con Canvas</h2>
+        <p class="tec">TypeScript, Canvas API</p>
+        <div class="enlaces"><a class="btn" href="p07-canvas2/docs/">Documentación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p07-canvas2-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P08</span>
+        <h2>Visualización de datos JSON</h2>
+        <p class="tec">TypeScript, JSON</p>
+        <div class="enlaces"><a class="btn" href="p08-json-data-visualization/docs/">Documentación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p08-json-data-visualization-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P09</span>
+        <h2>Representación de funciones</h2>
+        <p class="tec">TypeScript, Canvas API</p>
+        <div class="enlaces"><a class="btn" href="p09-canvasapi2/docs/">Documentación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p09-canvasapi2-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P10</span>
+        <h2>MVC y eventos: tiro parabólico</h2>
+        <p class="tec">TypeScript, MVC</p>
+        <div class="enlaces"><a class="btn" href="p10-projectile/docs/">Documentación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p10-mvc-events-projectile-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P11</span>
+        <h2>MVC y eventos: curvas de Lissajous</h2>
+        <p class="tec">TypeScript, MVC</p>
+        <div class="enlaces"><a class="btn" href="p11-lissajous/docs/">Documentación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p11-mvc-events-lissajous-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P12</span>
+        <h2>El Ahorcado</h2>
+        <p class="tec">TypeScript, Vite, Jest</p>
+        <div class="enlaces"><a class="btn" href="p12-hangman/">Aplicación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p12-hangman-ghpages-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P13</span>
+        <h2>Juego de cartas tipo Balatro</h2>
+        <p class="tec">TypeScript, Vite, Vitest, MVC + Observer</p>
+        <div class="enlaces"><a class="btn" href="p13-balatro/">Aplicación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p13-balatro-AlvaroPerezRamos">Código</a></div>
+      </li>
+      <li class="tarjeta">
+        <span class="numero">P14</span>
+        <h2>Regla del trapecio</h2>
+        <p class="tec">TypeScript, Vite, Vitest</p>
+        <div class="enlaces"><a class="btn" href="p14-trapezoidalrule/">Aplicación</a><a class="btn secundario" href="https://github.com/SrUnicornio/pai-2025-26/tree/main/practicas/25-26-pai-p14-trapezoidalrule-AlvaroPerezRamos">Código</a></div>
+      </li>
+    </ul>
+  </main>
+  <footer>Universidad de La Laguna · ESIT · Programación de Aplicaciones Interactivas · 2025-26</footer>
+</body>
+</html>
