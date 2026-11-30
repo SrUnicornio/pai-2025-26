@@ -115,11 +115,23 @@ jobs:
           done
 
       # En local, P08 pedía los datos a su servidor (/data); aquí se descargan.
+      # El portal de datos abiertos no siempre responde desde GitHub Actions:
+      # entonces se usa la copia data-snapshot.json si existe, y si no un aviso.
       - name: Descargar los datos de P08
         if: matrix.slug == 'p08-json-data-visualization'
-        run: >
-          curl -fsSL -o "${{ matrix.directory }}/read-JSON-app/www/data.json"
-          "https://www.santacruzdetenerife.es/opendata/dataset/93b7d1bd-1b21-4f43-9316-671e2021f7fc/resource/0fa54a6d-35ef-41c1-ab1c-9af6efe0e9f0/download/canchas_deportivas.json"
+        env:
+          DATA_URL: https://www.santacruzdetenerife.es/opendata/dataset/93b7d1bd-1b21-4f43-9316-671e2021f7fc/resource/0fa54a6d-35ef-41c1-ab1c-9af6efe0e9f0/download/canchas_deportivas.json
+          WWW: ${{ matrix.directory }}/read-JSON-app/www
+        run: |
+          if curl -fsSL --max-time 60 -o "${WWW}/data.json" "${DATA_URL}"; then
+            echo "Datos descargados"
+          elif [[ -f "${WWW}/data-snapshot.json" ]]; then
+            echo "::warning::Sin acceso al portal de datos: se usa data-snapshot.json"
+            cp "${WWW}/data-snapshot.json" "${WWW}/data.json"
+          else
+            echo "::warning::Sin acceso al portal de datos ni copia local"
+            echo '{"aviso": "Datos no disponibles en esta versión publicada"}' > "${WWW}/data.json"
+          fi
 
       - name: Componer el sitio estático
         run: python3 scripts/build-static-app.py ${{ matrix.slug }} _static
