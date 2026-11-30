@@ -79,6 +79,9 @@ fi
 cp -r portal/. "${SITE_DIR}/"
 echo "Portal → /"
 
+# ── 5. Botón de vuelta al portal en todas las páginas ─────────
+python3 scripts/add-home-link.py "${SITE_DIR}"
+
 # Desactiva Jekyll por si alguna vez se publica desde rama.
 touch "${SITE_DIR}/.nojekyll"
 

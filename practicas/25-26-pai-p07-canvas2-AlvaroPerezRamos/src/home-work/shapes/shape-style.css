@@ -31,7 +31,7 @@ h2 {
 
 /* Canvas */
 canvas {
-  width: min(95vw, 800px);
+  width: min(95vw, 1200px, calc(78vh * 4 / 3));
   height: auto;
   background: White;
   border: 2px solid DarkGray;
@@ -204,4 +204,9 @@ select {
   display: flex;
   flex-direction: column;
   font-size: 14px;
+}
+/* Los controles de figura y parámetros no se muestran en la versión publicada;
+ * se ocultan (no se borran) porque el formulario los sigue leyendo. */
+.controls {
+  display: none;
 }
