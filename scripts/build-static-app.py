@@ -39,7 +39,7 @@ MOUNTS_BY_SLUG = {
             ('/', 'web-server'),
             ('/src', 'src'),
             ('/', 'src/home-work/shapes'),
-            ('/', 'src/evaluation-session/restangles'),
+            ('/', 'src/evaluation-session/rectangles'),
             ('/docs', 'docs'),
         ], 'server.html'),
     'p08-json-data-visualization': (
@@ -66,7 +66,7 @@ MOUNTS_BY_SLUG = {
             ('/', 'src/exercises/home-work/projectile-animation'),
             ('/docs', 'src/exercises/home-work/docs'),
             ('/evaluation',
-             'src/exercises/evaluation-exercise1-title/browniano-movement'),
+             'src/exercises/evaluation-exercise1-title/brownian-movement'),
             ('/bouncing', 'src/exercises/bouncing-ball-animation-example'),
         ], 'index.html'),
     'p11-lissajous': (

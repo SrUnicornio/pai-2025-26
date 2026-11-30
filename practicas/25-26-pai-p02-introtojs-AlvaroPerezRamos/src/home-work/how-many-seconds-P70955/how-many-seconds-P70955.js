@@ -7,7 +7,7 @@
  * @author Álvaro Pérez Ramos
  * @since Jun 30 2026
  * @desc How many seconds. 
- *    Calcula cuántos segundos hay en un número dado de anio, dias, horas, minutos y segundos.
+ *    Calcula cuántos segundos hay en un número dado de anio, días, horas, minutos y segundos.
  * @link https://jutge.org/problems/P70955_en
  */
 'use strict';

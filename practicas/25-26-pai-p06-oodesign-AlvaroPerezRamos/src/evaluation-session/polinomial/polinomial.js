@@ -48,7 +48,7 @@ var Polynomial = /** @class */ (function () {
         return polinomialString.trim() || '0';
     };
     /**
-     * @desc Evealuates the polynomial at a given value of x.
+     * @desc Evaluates the polynomial at a given value of x.
      * @param value The value of x at which to evaluate the polynomial.
      * @return The result of evaluating the polynomial at the given value.
      */

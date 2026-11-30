@@ -63,7 +63,7 @@ var Rectangle = /** @class */ (function () {
 }());
 exports.Rectangle = Rectangle;
 /**
- * Función para verificar que los numeros de entrada son no negativos.
+ * Función para verificar que los números de entrada son no negativos.
  * @param numbers Un array de números a verificar.
  */
 function checkNonNegativeNumbers(numbers) {

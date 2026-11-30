@@ -369,7 +369,7 @@ export class Star extends Shape {
 
   /**
    * @description Returns the name of the stars.
-   * @returns The name of the satras based on its number of points,
+   * @returns The name of the stars based on its number of points,
    * or a generic name if not predefined.
    */
   override getType(): string {

@@ -52,7 +52,7 @@ export class Racional {
     return this.denominator;
   }
 
-  // Calculos aritméticos que devuelven nuevos objetos Racional sin modificar los existentes
+  // Cálculos aritméticos que devuelven nuevos objetos Racional sin modificar los existentes
 
   add(other: Racional): Racional {
     return new Racional(

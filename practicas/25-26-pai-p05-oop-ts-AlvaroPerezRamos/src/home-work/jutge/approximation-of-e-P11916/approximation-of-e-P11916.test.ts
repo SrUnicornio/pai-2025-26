@@ -12,7 +12,7 @@
  */
 
 import { describe, expect, test } from '@jest/globals';
-import { approximationOfE, isValidInput, formatResult } from './aprtoximation-of-e-P11916';
+import { approximationOfE, isValidInput, formatResult } from './approximation-of-e-P11916';
 
 describe('approximationOfE', () => {
   test('0 terms gives 0', () => {

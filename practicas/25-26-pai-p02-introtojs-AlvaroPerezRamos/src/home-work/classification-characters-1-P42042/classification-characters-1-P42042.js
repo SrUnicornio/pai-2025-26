@@ -7,7 +7,7 @@
  * @author Álvaro Pérez Ramos
  * @since Jun 30 2026
  * @desc Clasificación de caracteres.
- *   Vocals, consonantes, mayusculas, minúsculas.
+ *   Vocals, consonantes, mayúsculas, minúsculas.
  * @link https://jutge.org/problems/P42042_en
  */
 

@@ -95,7 +95,7 @@ const liveReloadServer = livereload.createServer();
 liveReloadServer.watch([
   path.join(__dirname),
   path.join(__dirname, '../src/home-work/shapes'),
-  path.join(__dirname, '../src/evaluation-session/restangles'),
+  path.join(__dirname, '../src/evaluation-session/rectangles'),
   path.join(__dirname, '../docs'),
 ]);
 
@@ -121,7 +121,7 @@ app.use(express.static(
 
 /* evaluation practice */
 app.use(express.static(
-    path.join(SRC, 'evaluation-session', 'restangles'),
+    path.join(SRC, 'evaluation-session', 'rectangles'),
 ));
 
 /* documentation */

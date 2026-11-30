@@ -6,7 +6,7 @@
  *
  * @author Álvaro Pérez Ramos
  * @since Jun 30 2026
- * @desc Avarage of a sequence of numbers
+ * @desc Average of a sequence of numbers
  * 
  * @link https://jutge.org/problems/P78142
  */

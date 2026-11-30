@@ -6,6 +6,9 @@ Monorepo con las 14 prácticas de la asignatura *Programación de Aplicaciones I
 
 🌐 **Web con las prácticas desplegadas:** https://srunicornio.github.io/pai-2025-26/
 
+> [!IMPORTANT]
+> Estas prácticas son trabajo original de Álvaro Pérez Ramos, entregado y evaluado en su momento: las fechas constan en el historial de commits. Se publican como portfolio. Puedes consultarlas para aprender, pero **entregarlas, total o parcialmente, como trabajo propio en una asignatura es plagio**.
+
 ## Prácticas
 
 | # | Práctica | Tecnologías | Código | En la web |

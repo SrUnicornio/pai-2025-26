@@ -8,7 +8,7 @@
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @since Feb 05 2026
  * @description Reverse of sequences
- *   Write a program that, for every given natural number n. folowing with the n first terms of the sequence, prints the n first terms of the sequence in reverse order.
+ *   Write a program that, for every given natural number n. following with the n first terms of the sequence, prints the n first terms of the sequence in reverse order.
  * @see {@link https://jutge.org/problems/P67268_en}
  */
 'use strict';

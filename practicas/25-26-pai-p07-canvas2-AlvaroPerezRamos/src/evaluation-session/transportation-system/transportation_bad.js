@@ -41,8 +41,8 @@ export function main() {
     const truck = new Transportation('Truck', 100);
     const ship = new Transportation('Ship', 5000);
     const plane = new Transportation('Plane', 100);
-    console.log('Trasnport price for truck: ' + truck.computePrice() + ' euros.');
-    console.log('Trasnport price for ship: ' + ship.computePrice() + ' euros.');
-    console.log('Trasnport price for plane: ' + plane.computePrice() + ' euros.');
+    console.log('Transport price for truck: ' + truck.computePrice() + ' euros.');
+    console.log('Transport price for ship: ' + ship.computePrice() + ' euros.');
+    console.log('Transport price for plane: ' + plane.computePrice() + ' euros.');
 }
 main();

@@ -62,7 +62,7 @@ const PROJECTILE = path.join(HOME_WORK, 'projectile-animation');
 const UML = path.join(HOME_WORK, 'uml');
 const DOCS = path.join(HOME_WORK, 'docs');
 
-const EVALUATION = path.join(EXERCISES, 'evaluation-exercise1-title', 'browniano-movement');
+const EVALUATION = path.join(EXERCISES, 'evaluation-exercise1-title', 'brownian-movement');
 const BOUNCING = path.join(EXERCISES, 'bouncing-ball-animation-example');
 
 /**

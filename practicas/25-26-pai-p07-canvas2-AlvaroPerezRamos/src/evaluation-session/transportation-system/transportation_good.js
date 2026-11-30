@@ -64,7 +64,7 @@ export class Plane extends Transportation {
 export function main() {
     const truck = new Truck(100);
     const ship = new Ship(5000);
-    console.log('Trasnport price for truck: ' + truck.computePrice() + ' euros');
-    console.log('Trasnport price for ship: ' + ship.computePrice() + ' euros');
+    console.log('Transport price for truck: ' + truck.computePrice() + ' euros');
+    console.log('Transport price for ship: ' + ship.computePrice() + ' euros');
 }
 main();

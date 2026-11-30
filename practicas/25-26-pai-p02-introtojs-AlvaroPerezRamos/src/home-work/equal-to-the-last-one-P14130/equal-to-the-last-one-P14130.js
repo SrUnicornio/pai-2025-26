@@ -9,7 +9,7 @@
  * @desc Equal to the last one.
  *  The program reads a non-empty sequence of integer numbers, and tells how many of them are equal to the last one.
  * 
- *  munber of list elements n >= 1
+ *  number of list elements n >= 1
  *  list elements are integers
  * @link https://jutge.org/problems/P14130_en
  */

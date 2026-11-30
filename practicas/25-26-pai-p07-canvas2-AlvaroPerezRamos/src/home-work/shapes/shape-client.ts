@@ -67,7 +67,7 @@ export class ShapeClient {
     window.addEventListener('beforeunload', () => this.scene.clear());
 
     // this.btnDraw.addEventListener('click', () => this.handleManualDraw());
-    //caudno cargue ña ventan llanar a rndom
+    //caudno cargue la ventana llenar a random
     
     // this.btnClear.addEventListener('click', () => this.displayClearAlert());
     this.canvasManager.onClick((x, y) => this.form.setPosition(x, y));
