@@ -9,8 +9,8 @@
 # @author Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
 # @since  October 2026
 # @description Compone el directorio _site/ que se publica en GitHub Pages.
-#   Se ejecuta desde la raíz del monorepo. Espera que los bundles de las
-#   prácticas Vite ya estén descargados en _artifacts/site-<slug>/.
+#   Se ejecuta desde la raíz del monorepo. Espera que los builds de las
+#   prácticas P07–P14 ya estén descargados en _artifacts/site-<slug>/.
 #   Puede ejecutarse en local para revisar el resultado antes de hacer push.
 
 set -euo pipefail
@@ -40,8 +40,8 @@ copyDocumentation() {
   echo "  docs  → /${publicSlug}/docs/"
 }
 
-# ── 1. Prácticas Vite (P12–P14): bundles generados en build-vite ──
-echo "Prácticas Vite:"
+# ── 1. Prácticas con build (P07–P14): artefactos de build-vite y build-express ──
+echo "Prácticas con build:"
 if compgen -G "${ARTIFACTS_DIR}/site-*" > /dev/null; then
   for artifactDirectory in "${ARTIFACTS_DIR}"/site-*/; do
     artifactName="$(basename "${artifactDirectory}")"
@@ -51,7 +51,7 @@ if compgen -G "${ARTIFACTS_DIR}/site-*" > /dev/null; then
     echo "  app   → /${publicSlug}/"
   done
 else
-  echo "  (sin artefactos en ${ARTIFACTS_DIR}/: se omiten P12–P14)"
+  echo "  (sin artefactos en ${ARTIFACTS_DIR}/: se omiten P07–P14)"
 fi
 
 # ── 2. P01: HTML/JS estático, se publica tal cual ─────────────
@@ -65,20 +65,11 @@ cp "${SITE_DIR}/${P01_SLUG}/bouncingBalls/bouncingBalls.html" \
    "${SITE_DIR}/${P01_SLUG}/bouncingBalls/index.html"
 echo "  app   → /${P01_SLUG}/computePI/ y /${P01_SLUG}/bouncingBalls/"
 
-# ── 3. Documentación versionada (P06–P11) ─────────────────────
+# ── 3. Documentación versionada (P06) ─────────────────────────
+# P07–P11 llevan su documentación dentro de su propio artefacto.
 echo "Documentación:"
 copyDocumentation "25-26-pai-p06-oodesign-AlvaroPerezRamos/docs" \
                   "p06-oodesign"
-copyDocumentation "25-26-pai-p07-canvas2-AlvaroPerezRamos/docs" \
-                  "p07-canvas2"
-copyDocumentation "25-26-pai-p08-json-data-visualization-AlvaroPerezRamos/docs" \
-                  "p08-json-data-visualization"
-copyDocumentation "25-26-pai-p09-canvasapi2-AlvaroPerezRamos/src/exercises/home-work/docs" \
-                  "p09-canvasapi2"
-copyDocumentation "25-26-pai-p10-mvc-events-projectile-AlvaroPerezRamos/src/exercises/home-work/docs" \
-                  "p10-projectile"
-copyDocumentation "25-26-pai-p11-mvc-events-lissajous-AlvaroPerezRamos/src/exercises/home-work/docs" \
-                  "p11-lissajous"
 
 # ── 4. Portal de la raíz ──────────────────────────────────────
 if [[ ! -f portal/index.html ]]; then

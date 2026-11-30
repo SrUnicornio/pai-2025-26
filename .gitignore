@@ -14,3 +14,6 @@ practicas/25-26-pai-p14-trapezoidalrule-AlvaroPerezRamos/src/exercises/home-work
 # Sistema
 .DS_Store
 *~
+
+# Datos de P08 que descarga el workflow
+practicas/25-26-pai-p08-json-data-visualization-AlvaroPerezRamos/read-JSON-app/www/data.json

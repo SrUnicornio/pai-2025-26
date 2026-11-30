@@ -7,7 +7,8 @@
 # @file pages.yml
 # @author Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
 # @since  November 2026
-# @description Construye las prácticas Vite (P12–P14), compone el sitio con
+# @description Construye las prácticas Vite (P12–P14), convierte en estáticas
+#   las que usaban servidor Express (P07–P11), compone el sitio con
 #   scripts/assemble-site.sh y lo publica en GitHub Pages.
 
 name: Publicar en GitHub Pages
@@ -72,9 +73,65 @@ jobs:
           name: site-${{ matrix.slug }}
           path: ${{ matrix.directory }}/dist
 
+  build-express:
+    name: Build ${{ matrix.slug }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: p07-canvas2
+            directory: practicas/25-26-pai-p07-canvas2-AlvaroPerezRamos
+          - slug: p08-json-data-visualization
+            directory: practicas/25-26-pai-p08-json-data-visualization-AlvaroPerezRamos
+          - slug: p09-canvasapi2
+            directory: practicas/25-26-pai-p09-canvasapi2-AlvaroPerezRamos
+            compile: true
+          - slug: p10-projectile
+            directory: practicas/25-26-pai-p10-mvc-events-projectile-AlvaroPerezRamos
+            compile: true
+          - slug: p11-lissajous
+            directory: practicas/25-26-pai-p11-mvc-events-lissajous-AlvaroPerezRamos
+            compile: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        if: matrix.compile
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+
+      # tsc emite el JavaScript aunque haya errores de tipos; se avisa y se sigue.
+      - name: Compilar TypeScript
+        if: matrix.compile
+        working-directory: ${{ matrix.directory }}
+        run: |
+          npm ci
+          npx tsc || echo "::warning::tsc ha dado errores de tipos en ${{ matrix.slug }}"
+          for config in $(find src -name tsconfig.json); do
+            npx tsc -p "${config}" || echo "::warning::tsc ha dado errores en ${config}"
+          done
+
+      # En local, P08 pedía los datos a su servidor (/data); aquí se descargan.
+      - name: Descargar los datos de P08
+        if: matrix.slug == 'p08-json-data-visualization'
+        run: >
+          curl -fsSL -o "${{ matrix.directory }}/read-JSON-app/www/data.json"
+          "https://www.santacruzdetenerife.es/opendata/dataset/93b7d1bd-1b21-4f43-9316-671e2021f7fc/resource/0fa54a6d-35ef-41c1-ab1c-9af6efe0e9f0/download/canchas_deportivas.json"
+
+      - name: Componer el sitio estático
+        run: python3 scripts/build-static-app.py ${{ matrix.slug }} _static
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.slug }}
+          path: _static
+
   deploy:
     name: Componer y publicar
-    needs: build-vite
+    needs: [build-vite, build-express]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
