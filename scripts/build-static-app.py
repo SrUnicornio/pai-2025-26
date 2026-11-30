@@ -15,7 +15,11 @@ Programación de Aplicaciones Interactivas
   para que la práctica funcione dentro de una subcarpeta de GitHub Pages.
 
 Uso (desde la raíz del monorepo):
-  python3 scripts/build-static-app.py <slug> <carpeta-de-salida>
+  python3 scripts/build-static-app.py <slug> <carpeta-de-salida> [ruta-base]
+
+  ruta-base es la ruta pública de la práctica (p. ej. /pai-2025-26/p09-canvasapi2/).
+  Se usa para las llamadas fetch('/...') del JavaScript, que se resuelven
+  respecto a la página y no al script. Por defecto, "./".
 """
 
 import posixpath
@@ -80,6 +84,9 @@ MOUNTS_BY_SLUG = {
 # Ficheros que no se publican: código fuente, tests y configuración.
 EXCLUDED_SUFFIXES = ('.ts', '.map')
 EXCLUDED_NAMES = {'tsconfig.json', 'node_modules'}
+
+# Llamadas fetch con ruta absoluta en el JavaScript, p. ej. fetch('/x.mmd').
+ABSOLUTE_FETCH_PATTERN = re.compile(r"""fetch\((['"`])/(?!/)""")
 
 # Atributos src/href con su valor entre comillas.
 URL_ATTRIBUTE_PATTERN = re.compile(r'''\b(src|href)=(["'])([^"']*)\2''')
@@ -146,10 +153,27 @@ def rewritePage(pagePath: Path, siteDirectory: Path) -> None:
                       encoding='utf-8')
 
 
+def rewriteScriptFetches(scriptPath: Path, basePath: str) -> None:
+  """Antepone la ruta base a los fetch('/...') de un script.
+
+  @param scriptPath fichero JavaScript del sitio.
+  @param basePath ruta pública de la práctica, terminada en "/".
+  """
+  code = scriptPath.read_text(encoding='utf-8', errors='ignore')
+  rewrittenCode = ABSOLUTE_FETCH_PATTERN.sub(
+      lambda match: f'fetch({match.group(1)}{basePath}', code)
+  if rewrittenCode != code:
+    scriptPath.write_text(rewrittenCode, encoding='utf-8')
+
+
 def main() -> None:
-  if len(sys.argv) != 3 or sys.argv[1] not in MOUNTS_BY_SLUG:
-    sys.exit(f'Uso: {sys.argv[0]} <{"|".join(MOUNTS_BY_SLUG)}> <salida>')
+  if len(sys.argv) not in (3, 4) or sys.argv[1] not in MOUNTS_BY_SLUG:
+    sys.exit(f'Uso: {sys.argv[0]} <{"|".join(MOUNTS_BY_SLUG)}> <salida> [base]')
   slug, outputDirectory = sys.argv[1], Path(sys.argv[2])
+  basePath = sys.argv[3] if len(sys.argv) == 4 else './'
+  if not basePath.endswith('/'):
+    basePath += '/'
+
   practiceName, mounts, rootPage = MOUNTS_BY_SLUG[slug]
   practiceDirectory = PRACTICES_DIRECTORY / practiceName
 
@@ -171,13 +195,16 @@ def main() -> None:
   for pagePath in outputDirectory.rglob('*.html'):
     rewritePage(pagePath, outputDirectory)
 
+  for scriptPath in outputDirectory.rglob('*.js'):
+    rewriteScriptFetches(scriptPath, basePath)
+
   # P08 pedía los datos a la ruta /data del servidor; en estático se leen
   # de data.json, que el workflow descarga antes de llamar a este script.
   if slug == 'p08-json-data-visualization':
     clientPath = outputDirectory / 'read-json.js'
     clientPath.write_text(
         clientPath.read_text(encoding='utf-8').replace(
-            "fetch('/data')", "fetch('data.json')"),
+            f"fetch('{basePath}data')", f"fetch('{basePath}data.json')"),
         encoding='utf-8')
   print(f'  app   → /{slug}/')
 
